@@ -1,0 +1,38 @@
+import json
+
+class InventoryMaster:
+    def __init__(self):
+        self.estoque = {}
+        self.arquivo = "estoque.json"
+        self.carregar_dados()
+
+    def carregar_dados(self):
+        try:
+            with open(self.arquivo, "r") as f:
+                self.estoque = json.load(f)
+        except FileNotFoundError:
+            self.estoque = {}
+
+    def salvar_dados(self):
+        with open(self.arquivo, "w") as f:
+            json.dump(self.estoque, f, indent=4)
+
+    def adicionar_item(self, nome, quantidade, preco):
+        self.estoque[nome] = {"quantidade": quantidade, "preco": preco}
+        self.salvar_dados()
+        print(f"✔️ {nome} adicionado com sucesso!")
+
+    def listar_itens(self):
+        print("\n--- 📦 ESTOQUE ATUAL ---")
+        for item, info in self.estoque.items():
+            print(f"Produto: {item} | Qtd: {info['quantidade']} | Preço: R$ {info['preco']:.2f}")
+        print("------------------------\n")
+
+# --- Execução Rápida ---
+sistema = InventoryMaster()
+
+# Testando o sistema
+sistema.adicionar_item("Pneu Aro 15", 10, 350.00)
+sistema.adicionar_item("Óleo Sintético", 25, 45.90)
+
+sistema.listar_itens()
